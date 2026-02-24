@@ -5,6 +5,9 @@
   --eco-blue-dark: #2f8ab8;
   --eco-mint: #f1fbf5;
   --eco-sky: #eef7ff;
+  --eco-sand: #f7fbf1;
+  --eco-ice: #e9f4ff;
+  --eco-glow: rgba(110, 193, 228, 0.18);
   --eco-gray: #5c6b66;
   --eco-dark: #1c2b27;
   --eco-white: #ffffff;
@@ -18,7 +21,9 @@
 body {
   font-family: "Manrope", sans-serif;
   color: var(--eco-dark);
-  background: linear-gradient(180deg, var(--eco-mint) 0%, #ffffff 45%, var(--eco-sky) 100%);
+  background: radial-gradient(circle at top left, var(--eco-ice) 0%, rgba(255, 255, 255, 0) 45%),
+    radial-gradient(circle at 20% 30%, rgba(76, 175, 125, 0.12) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(180deg, #f4fbf6 0%, #f0f8ff 55%, #edf6f2 100%);
   padding-top: 78px;
 }
 
@@ -35,6 +40,7 @@ a:hover {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 20px rgba(31, 78, 58, 0.08);
+  border-bottom: 1px solid rgba(210, 235, 224, 0.7);
 }
 
 .navbar .container {
@@ -184,6 +190,66 @@ a:hover {
   padding: 60px 0;
 }
 
+.section.bg-white {
+  background: linear-gradient(180deg, #f9fdfb 0%, #eef7ff 100%);
+}
+
+.section:not(.bg-white) {
+  position: relative;
+}
+
+.section:not(.bg-white)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 20%, rgba(110, 193, 228, 0.08), rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
+
+.section > .container {
+  position: relative;
+}
+
+.section.patterned {
+  position: relative;
+}
+
+.section.patterned::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(76, 175, 125, 0.05) 0,
+      rgba(76, 175, 125, 0.05) 6px,
+      rgba(255, 255, 255, 0) 6px,
+      rgba(255, 255, 255, 0) 16px
+    ),
+    radial-gradient(circle at 85% 20%, rgba(110, 193, 228, 0.08), rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
+
+.mini-stat {
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(31, 78, 58, 0.1);
+  text-align: center;
+  height: 100%;
+}
+
+.mini-stat h3 {
+  font-weight: 800;
+  color: var(--eco-green-dark);
+  margin-bottom: 0.2rem;
+}
+
+.mini-stat p {
+  margin: 0;
+  color: var(--eco-gray);
+  font-size: 0.95rem;
+}
+
 .section-title {
   font-weight: 700;
   margin-bottom: 1rem;
@@ -196,7 +262,7 @@ a:hover {
 
 .hero {
   padding: 110px 0 90px;
-  background: linear-gradient(135deg, #f6fffb 0%, #e9f8ff 100%);
+  background: linear-gradient(135deg, #f0fbf5 0%, #e7f6ff 100%);
 }
 
 .hero .badge {
@@ -208,7 +274,7 @@ a:hover {
 }
 
 .hero-card {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fdf9 100%);
   border-radius: 28px;
   box-shadow: var(--shadow-soft);
   padding: 24px;
@@ -233,6 +299,7 @@ a:hover {
 .card {
   border: none;
   border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
   box-shadow: 0 12px 30px rgba(33, 82, 62, 0.08);
   transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
@@ -267,7 +334,7 @@ a:hover {
 }
 
 .stat-card {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f5fbf7 100%);
   border-radius: 22px;
   padding: 24px;
   box-shadow: 0 14px 30px rgba(33, 82, 62, 0.08);
@@ -277,18 +344,19 @@ a:hover {
 
 .timeline {
   border-left: 3px solid #d5efe0;
-  padding-left: 20px;
+  padding-left: 28px;
 }
 
 .timeline-item {
   margin-bottom: 24px;
   position: relative;
+  padding-left: 4px;
 }
 
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -9px;
+  left: -12px;
   top: 6px;
   width: 12px;
   height: 12px;
@@ -296,8 +364,18 @@ a:hover {
   border-radius: 50%;
 }
 
+.image-offset {
+  margin-top: 18px;
+}
+
+@media (max-width: 991.98px) {
+  .image-offset {
+    margin-top: 10px;
+  }
+}
+
 .process-step {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
   border-radius: 20px;
   padding: 22px;
   box-shadow: 0 10px 26px rgba(33, 82, 62, 0.08);
@@ -329,7 +407,7 @@ a:hover {
 }
 
 .contact-card {
-  background: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
   border-radius: 24px;
   padding: 26px;
   box-shadow: 0 12px 26px rgba(33, 82, 62, 0.08);
@@ -341,12 +419,12 @@ a:hover {
 .process-step:hover,
 .contact-card:hover {
   background-color: #f7fcf9;
-  box-shadow: 0 12px 28px rgba(31, 78, 58, 0.14), 0 0 0 1.5px #d9ebe3;
+  box-shadow: 0 14px 32px rgba(31, 78, 58, 0.16), 0 0 0 2px #d2e7de;
 }
 
 .image-card:hover,
 .blog-card:hover {
-  box-shadow: 0 14px 30px rgba(31, 78, 58, 0.16), 0 0 0 1.5px #d9ebe3;
+  box-shadow: 0 16px 34px rgba(31, 78, 58, 0.18), 0 0 0 2px #d2e7de;
 }
 
 .image-card:hover img,
@@ -362,7 +440,7 @@ a:hover {
 }
 
 .footer {
-  background: #f3faf7;
+  background: linear-gradient(180deg, #eaf7f1 0%, #f4fbf7 100%);
   padding: 48px 0 22px;
   margin-top: 32px;
   border-top: 1px solid #e3f1ea;
